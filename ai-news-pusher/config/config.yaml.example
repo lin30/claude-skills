@@ -1,0 +1,57 @@
+# AI资讯推送工具配置文件
+# 复制此文件为 config.yaml 并修改配置
+
+# 推送配置
+notifier:
+  # 推送类型: feishu / local / console
+  type: feishu
+
+  # 飞书Webhook地址（从飞书群机器人获取）
+  # 获取方式：群设置 -> 群机器人 -> 添加自定义机器人 -> 复制Webhook地址
+  feishu_webhook: "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_WEBHOOK_HERE"
+
+# 获取配置
+fetch:
+  # 信息源列表（可选: huggingface_papers, github_trending, hackernews, producthunt）
+  sources:
+    - huggingface_papers
+    - github_trending
+    - hackernews
+
+  # 每个信息源的最大数量
+  max_items_per_source: 5
+
+# 过滤配置
+filter:
+  # 关键词（用于匹配AI相关内容）
+  keywords:
+    - AI
+    - LLM
+    - GPT
+    - Machine Learning
+    - Deep Learning
+    - Neural
+    - Transformer
+    - NLP
+    - Artificial Intelligence
+    - 人工智能
+    - 大模型
+    - 机器学习
+    - 深度学习
+
+  # 排除关键词
+  exclude_keywords:
+    - crypto
+    - NFT
+    - 区块链
+
+  # 每个分类的最大数量
+  max_items_per_category: 5
+
+  # 总最大数量
+  max_total_items: 20
+
+# 缓存配置
+cache:
+  # 缓存过期天数（同一新闻不会重复推送）
+  max_age_days: 7

@@ -1,0 +1,18 @@
+# LLM配置
+llm:
+  provider: anthropic  # 或 openai
+  api_key: YOUR_API_KEY_HERE  # 请替换为你的Claude API密钥
+  model: claude-3-5-sonnet-20241022
+  max_tokens: 4000
+
+# 微博配置
+weibo:
+  cookie: ""  # 可选，用于获取更多评论
+  default_limit: 100
+  max_limit: 500
+
+# 输出配置
+output:
+  dir: ~/Documents/评论分析
+  format: html
+  auto_open: true  # 自动在浏览器中打开报告

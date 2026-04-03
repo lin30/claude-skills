@@ -1,0 +1,15 @@
+{
+    "macro_weather": "震荡市(结构性)",
+    "internal_engine_status": "Weak (Liquidity Trap) (Delta: 0.60%)",
+    "soros_surprise": "Gap: 7.90% (Positive Surprise (Bullish))",
+    "equity_risk_premium": "5.68% (High Value (Undervalued))",
+    "fed_liquidity_signal": "Neutral",
+    "fed_liquidity_note": "No strong Fed signals.",
+    "max_position_limit": "50%",
+    "narrative_focus": "红利低波 + 出海链",
+    "polymarket_warning": "No major immediate threats detected on prediction markets.",
+    "action_allowance": {
+        "can_use_canslim": false,
+        "must_use_dividend_screener": true
+    }
+}

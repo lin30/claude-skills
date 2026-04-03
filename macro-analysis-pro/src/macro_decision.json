@@ -1,0 +1,15 @@
+{
+    "macro_weather": "震荡市(结构性)",
+    "internal_engine_status": "Weak (Liquidity Trap) (Delta: 1.00%)",
+    "soros_surprise": "Gap: 8.90% (Positive Surprise (Bullish))",
+    "equity_risk_premium": "5.59% (High Value (Undervalued))",
+    "fed_liquidity_signal": "Moderate",
+    "fed_liquidity_note": "Prediction markets show 45.0% probability of rate cut.",
+    "max_position_limit": "50%",
+    "narrative_focus": "红利低波 + 出海链",
+    "polymarket_warning": "WARNING: Structural geopolitical risk present. Reduce exposure.",
+    "action_allowance": {
+        "can_use_canslim": false,
+        "must_use_dividend_screener": true
+    }
+}

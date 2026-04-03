@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微博评论分析报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    {{ echarts_script|safe }}
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card { transition: transform 0.2s, box-shadow 0.2s; }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .sentiment-positive { color: #22c55e; }
+        .sentiment-negative { color: #ef4444; }
+        .sentiment-neutral { color: #94a3b8; }
+        .border-positive { border-left-color: #22c55e; }
+        .border-negative { border-left-color: #ef4444; }
+        .border-neutral { border-left-color: #94a3b8; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- 头部 -->
+    <header class="gradient-bg text-white py-8 shadow-lg">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl font-bold mb-2">微博评论分析报告</h1>
+            <div class="flex flex-wrap gap-4 text-sm opacity-90">
+                <span>📍 来源: <a href="{{ source_url }}" target="_blank" class="underline hover:no-underline">{{ source_url }}</a></span>
+                <span>🕐 生成时间: {{ timestamp }}</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 概览卡片 -->
+    <section class="container mx-auto px-4 -mt-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="card bg-white rounded-xl p-6 shadow-lg">
+                <div class="text-gray-500 text-sm mb-1">评论总数</div>
+                <div class="text-4xl font-bold text-gray-800">{{ total_count }}</div>
+                <div class="text-xs text-gray-400 mt-2">共分析评论数</div>
+            </div>
+            <div class="card bg-white rounded-xl p-6 shadow-lg">
+                <div class="text-gray-500 text-sm mb-1">平均情感得分</div>
+                <div class="text-4xl font-bold sentiment-{{ sentiment_color }}">{{ avg_score }}</div>
+                <div class="text-xs text-gray-400 mt-2">满分100分</div>
+            </div>
+            <div class="card bg-white rounded-xl p-6 shadow-lg">
+                <div class="text-gray-500 text-sm mb-1">正面评论占比</div>
+                <div class="text-4xl font-bold text-green-500">{{ positive_ratio }}%</div>
+                <div class="text-xs text-gray-400 mt-2">{{ positive_count }}条正面</div>
+            </div>
+            <div class="card bg-white rounded-xl p-6 shadow-lg">
+                <div class="text-gray-500 text-sm mb-1">平均点赞数</div>
+                <div class="text-4xl font-bold text-orange-500">{{ avg_likes }}</div>
+                <div class="text-xs text-gray-400 mt-2">互动热度指标</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 图表区域 -->
+    <section class="container mx-auto px-4 py-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">📊 数据可视化</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- 情感分布 -->
+            <div class="card bg-white rounded-xl p-6 shadow-lg">
+                <div id="sentiment-pie" style="height: 400px;"></div>
+            </div>
+            <!-- 时间趋势 -->
+            <div class="card bg-white rounded-xl p-6 shadow-lg">
+                <div id="time-trend" style="height: 400px;"></div>
+            </div>
+            <!-- 词云 -->
+            <div class="card bg-white rounded-xl p-6 shadow-lg lg:col-span-2">
+                <h3 class="text-lg font-semibold mb-4 text-gray-700">关键词云</h3>
+                <div class="flex justify-center">
+                    {% if wordcloud_image %}
+                    <img src="{{ wordcloud_image }}" alt="词云" class="max-w-full rounded-lg">
+                    {% else %}
+                    <div class="text-gray-400 py-20">词云生成中...</div>
+                    {% endif %}
+                </div>
+            </div>
+            <!-- 热门话题 -->
+            <div class="card bg-white rounded-xl p-6 shadow-lg">
+                <div id="keywords-bar" style="height: 400px;"></div>
+            </div>
+            <!-- 点赞分布 -->
+            <div class="card bg-white rounded-xl p-6 shadow-lg">
+                <div id="likes-dist" style="height: 400px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门评论列表 -->
+    <section class="container mx-auto px-4 py-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">💬 热门评论 TOP {{ top_comments|length }}</h2>
+        <div class="space-y-4">
+            {% for comment in top_comments %}
+            <div class="card bg-white rounded-xl p-5 shadow-md border-l-4 border-{{ comment.sentiment_color }}">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white font-bold">
+                            {{ comment.author[0] }}
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-800">{{ comment.author }}</div>
+                            <div class="text-xs text-gray-400">{{ comment.time }}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-gray-400">👍 {{ comment.likes }}</span>
+                        <span class="px-3 py-1 rounded-full text-sm font-medium sentiment-{{ comment.sentiment_color }} bg-opacity-10">
+                            {{ comment.sentiment_label }}
+                        </span>
+                    </div>
+                </div>
+                <p class="text-gray-700 leading-relaxed">{{ comment.content }}</p>
+                {% if comment.topics %}
+                <div class="mt-3 flex flex-wrap gap-2">
+                    {% for topic in comment.topics[:3] %}
+                    <span class="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded">#{{ topic }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- AI深度分析 -->
+    <section class="container mx-auto px-4 py-8 pb-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">🤖 AI深度分析</h2>
+        <div class="card bg-white rounded-xl p-8 shadow-lg">
+            <div class="prose max-w-none text-gray-700">
+                {{ ai_summary|safe }}
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-gray-400 py-6 text-center text-sm">
+        <p>本报告由 AI 自动生成 | 数据来源: 微博</p>
+        <p class="mt-1">生成时间: {{ timestamp }}</p>
+    </footer>
+
+    <!-- ECharts 初始化脚本 -->
+    <script>
+        // 等待页面和所有资源加载完成
+        window.addEventListener('load', function() {
+            // 检查 ECharts 是否加载成功
+            if (typeof echarts === 'undefined') {
+                console.error('ECharts 未加载，请检查网络连接');
+                document.querySelectorAll('[id^="sentiment-"], [id^="time-"], [id^="keywords-"], [id^="likes-"]').forEach(function(el) {
+                    el.innerHTML = '<div class="flex items-center justify-center h-full text-gray-400">图表加载失败，请检查网络连接</div>';
+                });
+                return;
+            }
+
+            // 情感分布饼图
+            const sentimentPie = echarts.init(document.getElementById('sentiment-pie'));
+            sentimentPie.setOption({{ sentiment_pie_option|safe }});
+
+            // 时间趋势图
+            const timeTrend = echarts.init(document.getElementById('time-trend'));
+            timeTrend.setOption({{ time_trend_option|safe }});
+
+            // 关键词柱状图
+            const keywordsBar = echarts.init(document.getElementById('keywords-bar'));
+            keywordsBar.setOption({{ keywords_bar_option|safe }});
+
+            // 点赞分布图
+            const likesDist = echarts.init(document.getElementById('likes-dist'));
+            likesDist.setOption({{ likes_dist_option|safe }});
+
+            // 响应式
+            window.addEventListener('resize', function() {
+                sentimentPie.resize();
+                timeTrend.resize();
+                keywordsBar.resize();
+                likesDist.resize();
+            });
+        });
+    </script>
+</body>
+</html>

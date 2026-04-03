@@ -1,0 +1,43 @@
+# AI资讯推送工具配置文件
+
+# 推送配置
+notifier:
+  type: feishu
+  feishu_webhook: "https://open.feishu.cn/open-apis/bot/v2/hook/35f55581-e9dd-4996-80c4-0eb65e46d9f2"
+
+# 获取配置
+fetch:
+  sources:
+    - huggingface_papers
+    - github_trending
+    - hackernews
+  max_items_per_source: 5
+
+# 过滤配置
+filter:
+  keywords:
+    - AI
+    - LLM
+    - GPT
+    - Machine Learning
+    - Deep Learning
+    - Neural
+    - Transformer
+    - NLP
+    - Artificial Intelligence
+    - 人工智能
+    - 大模型
+    - 机器学习
+    - 深度学习
+
+  exclude_keywords:
+    - crypto
+    - NFT
+    - 区块链
+
+  max_items_per_category: 5
+  max_total_items: 15
+
+# 缓存配置
+cache:
+  max_age_days: 7

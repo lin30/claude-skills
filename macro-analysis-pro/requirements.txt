@@ -1,0 +1,13 @@
+akshare
+yfinance
+pandas
+requests
+numpy
+python-dateutil
+lxml
+matplotlib
+openpyxl
+xlrd
+html5lib
+bs4
+prettytable

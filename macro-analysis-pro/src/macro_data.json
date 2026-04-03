@@ -1,0 +1,88 @@
+{
+    "timestamp": "2026-03-19T15:09:29.984082",
+    "china_macro": {
+        "m1_yoy": 5.9,
+        "m2_yoy": 9.0,
+        "social_financing": 8458.0,
+        "social_financing_yoy": 29.56495098,
+        "social_financing_mom": -82.74440999,
+        "m1_m2_scissors": -3.0999999999999996,
+        "m1_m2_scissors_delta": 1.0,
+        "pe_ttm": 13.5,
+        "cn_10y_yield": 1.8175,
+        "m1_consensus": -3.0,
+        "date": "2026-02-01"
+    },
+    "us_macro": {
+        "usd_cny": 7.2,
+        "us_10y_yield": 4.2,
+        "dxy_index": 104.0
+    },
+    "polymarket": {
+        "geo_markets": [
+            {
+                "title": "Will US impose new tariffs on China in 2025?",
+                "description": "US-China trade tensions",
+                "volume": 125000,
+                "liquidity": 8500,
+                "outcomes": [
+                    "Yes",
+                    "No"
+                ],
+                "outcomePrices": [
+                    0.6,
+                    0.4
+                ]
+            },
+            {
+                "title": "Will US export controls on AI chips expand?",
+                "description": "Semiconductor export controls",
+                "volume": 68000,
+                "liquidity": 5100,
+                "outcomes": [
+                    "Yes",
+                    "No"
+                ],
+                "outcomePrices": [
+                    0.35,
+                    0.65
+                ],
+                "yes_prob": 0.35
+            }
+        ],
+        "high_risk_markets": [
+            {
+                "title": "Will US export controls on AI chips expand?",
+                "description": "Semiconductor export controls",
+                "volume": 68000,
+                "liquidity": 5100,
+                "outcomes": [
+                    "Yes",
+                    "No"
+                ],
+                "outcomePrices": [
+                    0.35,
+                    0.65
+                ],
+                "yes_prob": 0.35
+            }
+        ],
+        "fed_liquidity_markets": [
+            {
+                "title": "Will Fed cut rates by June 2025?",
+                "description": "Federal Reserve rate cut",
+                "volume": 95000,
+                "liquidity": 7200,
+                "outcomes": [
+                    "Yes",
+                    "No"
+                ],
+                "outcomePrices": [
+                    0.45,
+                    0.55
+                ],
+                "yes_prob": 0.45
+            }
+        ]
+    }
+}
